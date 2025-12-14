@@ -1,0 +1,28 @@
+services:
+  web:
+    image: danbit2024/book-rating-app:1
+    container_name: book-rating-web
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/booktracker
+    depends_on:
+      - mongodb
+    networks:
+      - flask-network
+
+  mongodb:
+    image: mongo:latest
+    container_name: book-rating-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - flask-network
+
+networks:
+  flask-network:
+    driver: bridge
+volumes:
+  mongo-data:

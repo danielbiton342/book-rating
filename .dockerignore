@@ -1,0 +1,7 @@
+# .dockerignore
+.git
+__pycache__
+venv/
+*.pyc
+.vscode
+.DS_Store
